@@ -3,6 +3,7 @@ const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
 
+const userRoutes = require('./api/routes/userRoutes');
 const notFoundHandler = require('./middleware/notFoundHandler');
 const errorHandler = require('./middleware/errorHandler');
 
@@ -28,7 +29,8 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// 3. Domain REST routes will be mounted here in the next steps
+// 3. Domain REST routes
+app.use('/api/users', userRoutes);
 
 // 4. Catch-all 404 and centralized error handler (must stay last)
 app.use(notFoundHandler);
