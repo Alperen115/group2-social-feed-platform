@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Group 2 · Microblogging &amp; Social Feed Platform</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">Group 2</span>
+        <div>
+          <h1>Social Feed Platform</h1>
+          <p class="subtitle">REST (Express) · Apache Kafka · Sequelize ORM</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <span id="health-pill" class="health-pill">API Kontrol Ediliyor...</span>
+        <div class="user-switcher">
+          <label for="active-user-select">Aktif Kullanıcı:</label>
+          <select id="active-user-select"></select>
+          <button id="toggle-new-user-btn" class="btn btn-secondary" type="button">+ Yeni Kullanıcı</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- New User Form (Hidden by default) -->
+    <section id="new-user-panel" class="card hidden">
+      <div class="card-head">
+        <h2>Yeni Kullanıcı Oluştur</h2>
+        <button id="close-new-user-btn" class="btn-link" type="button">Kapat</button>
+      </div>
+      <form id="new-user-form" class="inline-form">
+        <input id="new-username" type="text" placeholder="username (ör. zeynep_dev)" required />
+        <input id="new-displayname" type="text" placeholder="Görünen Ad (ör. Zeynep)" required />
+        <input id="new-bio" type="text" placeholder="Kısa bio (opsiyonel)" />
+        <button type="submit" class="btn btn-primary">Oluştur</button>
+      </form>
+      <div id="new-user-feedback" class="feedback hidden"></div>
+    </section>
+
+    <div class="grid-layout">
+      <!-- LEFT COLUMN: ALPEREN (Profile, Share Post, Follow List) -->
+      <div class="col-left">
+        <section class="card" id="profile-card">
+          <div class="card-head">
+            <h2>Aktif Profil</h2>
+            <span id="profile-stats" class="muted"></span>
+          </div>
+          <div id="profile-details" class="profile-details">Yükleniyor...</div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>Gönderi Paylaş</h2>
+            <span id="char-counter" class="counter">0 / 280</span>
+          </div>
+          <form id="create-post-form">
+            <textarea
+              id="post-content"
+              rows="3"
+              placeholder="Ne düşünüyorsun? (Boş gönderip 400 doğrulama hatasını da test edebilirsin)"
+            ></textarea>
+            <div class="form-actions">
+              <span class="hint">POST /api/posts → Kafka <code>post-created</code></span>
+              <button type="submit" class="btn btn-primary">Paylaş</button>
+            </div>
+          </form>
+          <div id="post-feedback" class="feedback hidden"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>Kullanıcılar &amp; Takip</h2>
+            <span class="muted">POST / DELETE /api/follows</span>
+          </div>
+          <div id="follow-feedback" class="feedback hidden"></div>
+          <ul id="users-list" class="users-list"></ul>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: AHMET'S READY-TO-USE AREA FOR THE feedView.js MODULE -->
+      <div class="col-right">
+        <section class="card">
+          <div class="card-head">
+            <h2>Kişiselleştirilmiş Akış (Feed)</h2>
+            <button id="refresh-feed-btn" class="btn btn-secondary" type="button">Akışı Yenile</button>
+          </div>
+          <div id="feed-container" class="feed-list">
+            <p class="muted">Akış yükleniyor...</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>Son Kafka / Mesajlaşma Olayları</h2>
+            <span class="muted">GET /api/events/recent</span>
+          </div>
+          <div id="events-container" class="events-list">
+            <p class="muted">Henüz olay kaydı yok.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script defer src="./src/apiClient.js"></script>
+  <script defer src="./src/userPanel.js"></script>
+  <script defer src="./src/postFollow.js"></script>
+  <!-- When Ahmet adds the feedView.js file, it automatically triggers from this hook -->
+  <script defer src="./src/feedView.js"></script>
+  <script defer src="./src/main.js"></script>
+</body>
+</html>
