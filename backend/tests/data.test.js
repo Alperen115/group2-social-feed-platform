@@ -22,14 +22,14 @@ describe('Layer III — Data Layer (Sequelize ORM & PostgreSQL)', () => {
   beforeAll(async () => {
     await connectDatabase();
     await syncDatabase();
-  });
+  }, 20000);
 
   afterAll(async () => {
     if (createdUserIds.length > 0) {
       await User.destroy({ where: { id: createdUserIds } });
     }
     await sequelize.close();
-  });
+  }, 20000);
 
   test('TC-02 (Data): createUser persists a user and findUserById returns follow counts', async () => {
     author = await userRepo.createUser({

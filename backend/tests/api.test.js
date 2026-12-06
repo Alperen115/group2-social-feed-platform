@@ -30,14 +30,14 @@ describe('Layer I + III — REST API & Validation Integration Tests', () => {
       feedRepo,
       isRealDb: true,
     });
-  });
+  }, 20000);
 
   afterAll(async () => {
     if (createdUserIds.length > 0) {
       await User.destroy({ where: { id: createdUserIds } });
     }
     await sequelize.close();
-  });
+  }, 20000);
 
   test('TC-01: GET /api/health returns 200 and reports connected DB', async () => {
     const res = await request(app).get('/api/health');
