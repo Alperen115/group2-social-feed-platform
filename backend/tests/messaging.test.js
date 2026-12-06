@@ -42,14 +42,14 @@ describe('End-to-End Flow — Post Creation, Fan-Out & Personalized Feed', () =>
       displayName: 'E2E Follower',
     });
     createdUserIds.push(author.id, follower.id);
-  });
+  }, 20000);
 
   afterAll(async () => {
     if (createdUserIds.length > 0) {
       await User.destroy({ where: { id: createdUserIds } });
     }
     await sequelize.close();
-  });
+  }, 20000);
 
   test('TC-06 & TC-07: Following a user and publishing a post fans out into follower FeedItems', async () => {
     const followRes = await request(app).post('/api/follows').send({
